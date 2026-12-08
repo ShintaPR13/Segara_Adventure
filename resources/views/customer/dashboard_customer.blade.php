@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Segara Rental</title>
+<title>Segara Adventure</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #F4EFE6; color: #1A1F1C;
@@ -17,8 +17,23 @@
   header { background: #fff; border-bottom: 1px solid #E3DCCD; }
   header .wrap { display: flex; align-items: center; justify-content: space-between;
                  min-height: 68px; flex-wrap: wrap; gap: 12px; }
-  .logo { font-size: 22px; font-weight: 800; color: #1F4D3A; }
+  /* .logo { font-size: 22px; font-weight: 800; color: #1F4D3A; } */
+  .logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1F4D3A;
+}
+.logo img { height: 40px; width: auto; display: block; }
   nav { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+
+  /* //logo
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { height: 40px; width: auto; display: block; } */
 
   /* Tombol & input */
   .btn { background: #B4531A; color: #fff; border: 0; border-radius: 8px;
@@ -68,9 +83,37 @@
   .step .ket { color: #4A4538; }
 
   /* Footer */
-  footer { margin-top: 64px; background: #1A1F1C; color: #DDD6C6; padding: 28px 0; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  footer strong { color: #fff; }
+footer { margin-top: 64px; background: #1A1F1C; color: #DDD6C6; padding: 48px 0 20px; }
+.foot-grid { display: grid; gap: 32px;
+             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.foot-logo { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+.foot-desc { margin: 0; line-height: 1.6; }
+footer h3 { margin: 0 0 12px; font-size: 16px; color: #fff; }
+footer p { margin: 0 0 12px; line-height: 1.6; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin-bottom: 8px; }
+footer a { color: #F0C9A6; font-weight: 500; }
+footer a:hover { color: #fff; }
+.foot-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid #343B36;
+               font-size: 14px; color: #A9A290; }
+
+/* Mengapa menyewa */
+.why { padding: 20px; }
+.why-judul { font-weight: 700; margin-bottom: 6px; color: #1F4D3A; }
+.why-ket { color: #4A4538; font-size: 15px; line-height: 1.5; }
+
+/* Ulasan */
+.band { background: #EBE4D4; margin-top: 56px; padding-bottom: 56px; }
+.band-head { display: flex; justify-content: space-between; align-items: flex-end;
+             flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.band-head h2 { margin-bottom: 4px; }
+.band-sub { margin: 0; color: #4A4538; }
+.rev { padding: 20px; }
+.rev-skor { font-weight: 700; font-size: 14px; }
+.bintang { color: #B4531A; letter-spacing: 2px; margin-right: 6px; }
+.rev-isi { margin: 12px 0; line-height: 1.6; }
+.rev-nama { font-weight: 700; font-size: 14px; }
+.rev-meta { font-size: 13px; color: #6B6455; margin-top: 2px; }
 
   @media (max-width: 600px) { .hero h1 { font-size: 32px; } }
 </style>
@@ -79,13 +122,18 @@
 
 <header>
   <div class="wrap">
-    <div class="logo">Segara Rental</div>
+    <a href="/" class="logo">
+   <img src="{{ asset('assets/images/logo_segara.jpeg') }}" alt="Segara Adventure">
+  <span>Segara Adventure</span>
+    </a>
+    
+    <!-- <div class="logo">Segara Adventure</div> -->
     <nav>
       <a href="#">Katalog</a>
       <a href="#">Paket</a>
       <a href="#">Cara Sewa</a>
       <a href="#">Pesanan Saya</a>
-      <button class="btn btn-green">Masuk</button>
+      <a class="btn btn-green" href="/masuk">Masuk</a>
     </nav>
   </div>
 </header>
@@ -199,12 +247,100 @@
   </div>
 </section>
 
+<section class="wrap">
+  <h2>Mengapa menyewa di Segara?</h2>
+  <div class="grid">
+    <div class="card why">
+      <div class="why-judul">Bayar sesuai kebutuhan</div>
+      <div class="why-ket">Sewa per hari, tanpa perlu membeli alat yang hanya dipakai sesekali.</div>
+    </div>
+    <div class="card why">
+      <div class="why-judul">Tanpa repot merawat</div>
+      <div class="why-ket">Selesai camping, cukup kembalikan. Pembersihan dan perawatan kami yang urus.</div>
+    </div>
+    <div class="card why">
+      <div class="why-judul">Alat siap pakai</div>
+      <div class="why-ket">Setiap alat dicek kondisinya bersama petugas sebelum dibawa pulang.</div>
+    </div>
+    <div class="card why">
+      <div class="why-judul">Berbagi, bukan membeli</div>
+      <div class="why-ket">Satu alat dipakai banyak orang, jadi lebih hemat dan tidak menumpuk di rumah.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <h2>Kata para penyewa</h2>
+        <p class="band-sub">[RATING] / 5 dari [JUMLAH] ulasan pelanggan</p>
+      </div>
+      <!-- <a href="#">Baca semua ulasan</a> -->
+    </div>
+
+    <div class="grid">
+      <div class="card rev">
+        <div class="rev-skor"><span class="bintang" aria-hidden="true">★★★★★</span> 5 / 5</div>
+        <p class="rev-isi">"[ISI ULASAN PELANGGAN 1]"</p>
+        <div class="rev-nama">[NAMA PELANGGAN]</div>
+        <div class="rev-meta">[Alat yang disewa] · Penyewa terverifikasi</div>
+      </div>
+      <div class="card rev">
+        <div class="rev-skor"><span class="bintang" aria-hidden="true">★★★★★</span> 5 / 5</div>
+        <p class="rev-isi">"[ISI ULASAN PELANGGAN 2]"</p>
+        <div class="rev-nama">[NAMA PELANGGAN]</div>
+        <div class="rev-meta">[Alat yang disewa] · Penyewa terverifikasi</div>
+      </div>
+      <div class="card rev">
+        <div class="rev-skor"><span class="bintang" aria-hidden="true">★★★★★</span> 5 / 5</div>
+        <p class="rev-isi">"[ISI ULASAN PELANGGAN 3]"</p>
+        <div class="rev-nama">[NAMA PELANGGAN]</div>
+        <div class="rev-meta">[Alat yang disewa] · Penyewa terverifikasi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <strong>Segara Rental</strong>
-    <div>[ALAMAT] · [NO WHATSAPP] · [JAM BUKA]</div>
+    <div class="foot-grid">
+
+      <div>
+        <div class="foot-logo">Segara Adventure</div>
+        <p class="foot-desc">Sewa perlengkapan outdoor dan camping di Yogyakarta. Alat terawat, stok jelas, booking mudah.</p>
+      </div>
+
+      <div>
+        <h3>Kontak</h3>
+        <p>Jl. Kapten Haryadi, RT.03/RW.24, Ngentak, Sinduharjo, Kec. Ngaglik, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55581</p>
+        <p>
+          <a href="https://wa.me/6285187445558">WhatsApp: 0851-8744-5558</a><br>
+          <a href="tel:+6285187445558">Telepon: 0851-8744-5558</a>
+        </p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Kapten+Haryadi+Ngentak+Sinduharjo+Ngaglik+Sleman" target="_blank" rel="noopener">Lihat di Google Maps</a></p>
+      </div>
+
+      <div>
+        <h3>Jam Buka</h3>
+        <p>Setiap hari<br>09.00 - 21.00 WIB</p>
+      </div>
+
+      <div>
+        <h3>Menu</h3>
+        <ul>
+          <li><a href="#">Katalog</a></li>
+          <li><a href="#">Paket</a></li>
+          <li><a href="#">Cara Sewa</a></li>
+          <li><a href="#">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="foot-bottom">&copy; 2026 Segara Adventure. Hak cipta dilindungi.</div>
   </div>
 </footer>
+
 
 </body>
 </html>
