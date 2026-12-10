@@ -22,11 +22,14 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+    protected $primaryKey = 'id_user';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'nama_lengkap', 'email', 'password', 'no_telepon',
+        'alamat', 'no_identitas', 'foto_identitas', 'role',
+    ];
+
+    protected $hidden = ['password', 'remember_token'];
+
 }

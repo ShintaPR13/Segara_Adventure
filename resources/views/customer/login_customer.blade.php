@@ -96,7 +96,8 @@ a.btn:hover {
   .btn-wa { display: flex; align-items: center; justify-content: center; min-height: 46px;
             border: 1px solid #CFC7B5; border-radius: 8px; color: #1A1F1C; font-weight: 600; }
   .btn-wa:hover { background: #F4EFE6; text-decoration: none; color: #1A1F1C; }
-
+  .sukses { background: #E7F3EC; color: #1F5B38; border: 1px solid #BFDCCB;
+          border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 16px; }
   .error { background: #FBECE6; color: #8A2A0E; border: 1px solid #F0C4B3;
            border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 16px; display: none; }
   .switch { text-align: center; margin: 20px 0 0; font-size: 14px; color: #4A4538; }
@@ -148,28 +149,35 @@ a.btn:hover {
         <h2>Selamat datang kembali</h2>
         <p class="sub">Masuk untuk melanjutkan booking.</p>
 
-        <div class="error" id="err-masuk" role="alert">Email atau kata sandi salah.</div>
+      @if (session('sukses'))
+        <div class="sukses" role="status">{{ session('sukses') }}</div>
+      @endif
 
-        <form action="#" method="POST">
-          <!-- Laravel: @csrf -->
-          <div class="field">
-            <label for="login-email">Email</label>
-            <input class="in" id="login-email" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required>
+      @error('email')
+        <div class="error" style="display:block" role="alert">{{ $message }}</div>
+      @enderror
+
+      <form action="{{ route('login.proses') }}" method="POST">
+        @csrf
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input class="in" id="login-email" name="email" type="email" autocomplete="email"
+                placeholder="nama@gmail.com" value="{{ old('email') }}" required>
+        </div>
+        <div class="field">
+          <label for="login-pass">Kata sandi</label>
+          <div class="pw">
+            <input class="in" id="login-pass" name="password" type="password"
+                  autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+            <button type="button" data-toggle="login-pass">Lihat</button>
           </div>
-          <div class="field">
-            <label for="login-pass">Kata sandi</label>
-            <div class="pw">
-              <input class="in" id="login-pass" name="password" type="password" autocomplete="current-password"  placeholder="Masukkan kata sandi" required>
-              <button type="button" data-toggle="login-pass">Lihat</button>
-            </div>
-          </div>
-          <div class="row">
-            <label class="check"><input type="checkbox" name="remember"> Ingat saya</label>
-            <a href="#">Lupa kata sandi?</a>
-          </div>
-          <a class="btn" href="/">Masuk</a>
-          
-        </form>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" name="remember"> Ingat saya</label>
+          <a href="#">Lupa kata sandi?</a>
+        </div>
+        <button class="btn" type="submit">Masuk</button>
+      </form>
 
         <div class="or">atau</div>
         <a class="btn-wa" href="https://wa.me/6285187445558">Ada kendala? Hubungi kami lewat WhatsApp</a>
@@ -182,43 +190,54 @@ a.btn:hover {
         <h2>Buat akun baru</h2>
         <p class="sub">Gratis, hanya butuh satu menit.</p>
 
-        <form action="#" method="POST">
-          <!-- Laravel: @csrf -->
-          <div class="field">
-            <label for="reg-nama">Nama lengkap</label>
-            <input class="in" id="reg-nama" name="name" type="text" autocomplete="name" placeholder="Sesuai identitas" required>
-          </div>
-          <div class="field">
-            <label for="reg-email">Email</label>
-            <input class="in" id="reg-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
-          </div>
-          <div class="field">
-            <label for="reg-hp">Nomor WhatsApp</label>
-            <input class="in" id="reg-hp" name="no_hp" type="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx" required>
-            <div class="hint">Dipakai untuk konfirmasi pesanan dan pengingat pengembalian.</div>
-          </div>
-          <div class="field">
-            <label for="reg-pass">Kata sandi</label>
-            <div class="pw">
-              <input class="in" id="reg-pass" name="password" type="password" autocomplete="new-password" minlength="8" required>
-              <button type="button" data-toggle="reg-pass">Lihat</button>
-            </div>
-            <div class="hint">Minimal 8 karakter.</div>
-          </div>
-          <div class="field">
-            <label for="reg-pass2">Ulangi kata sandi</label>
-            <input class="in" id="reg-pass2" name="password_confirmation" type="password" autocomplete="new-password" required>
-          </div>
-          <div class="row">
-            <label class="check">
-              <input type="checkbox" name="setuju" required>
-              <span>Saya setuju dengan <a href="#">Syarat &amp; Ketentuan</a> sewa.</span>
-            </label>
-          </div>
-          <!-- <button class="btn" type="submit">Daftar</button> -->
-           <a class="btn" href="/">Daftar</a>
-        </form>
+      @if ($errors->daftar->any())
+        <div class="error" style="display:block" role="alert">
+          @foreach ($errors->daftar->all() as $pesan)
+            <div>{{ $pesan }}</div>
+          @endforeach
+        </div>
+      @endif
 
+      <form action="{{ route('register.proses') }}" method="POST">
+        @csrf
+        <div class="field">
+          <label for="reg-nama">Nama lengkap</label>
+          <input class="in" id="reg-nama" name="nama_lengkap" type="text" autocomplete="name"
+                placeholder="Sesuai identitas" value="{{ old('nama_lengkap') }}" required>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input class="in" id="reg-email" name="email" type="email" autocomplete="email"
+                placeholder="nama@email.com" value="{{ old('email') }}" required>
+        </div>
+        <div class="field">
+          <label for="reg-hp">Nomor WhatsApp</label>
+          <input class="in" id="reg-hp" name="no_telepon" type="tel" autocomplete="tel"
+                placeholder="08xx-xxxx-xxxx" value="{{ old('no_telepon') }}" required>
+          <div class="hint">Dipakai untuk konfirmasi pesanan dan pengingat pengembalian.</div>
+        </div>
+        <div class="field">
+          <label for="reg-pass">Kata sandi</label>
+          <div class="pw">
+            <input class="in" id="reg-pass" name="password" type="password"
+                  autocomplete="new-password" minlength="8" required>
+            <button type="button" data-toggle="reg-pass">Lihat</button>
+          </div>
+          <div class="hint">Minimal 8 karakter.</div>
+        </div>
+        <div class="field">
+          <label for="reg-pass2">Ulangi kata sandi</label>
+          <input class="in" id="reg-pass2" name="password_confirmation" type="password"
+                autocomplete="new-password" required>
+        </div>
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" name="setuju" required>
+            <span>Saya setuju dengan <a href="#">Syarat &amp; Ketentuan</a> sewa.</span>
+          </label>
+        </div>
+        <button class="btn" type="submit">Daftar</button>
+      </form>
         <p class="switch">Sudah punya akun? <button type="button" data-go="masuk">Masuk</button></p>
       </section>
     </div>
@@ -250,6 +269,11 @@ a.btn:hover {
       b.textContent = tersembunyi ? 'Sembunyikan' : 'Lihat';
     });
   });
+
+  // supaya tab daftar terbuka otomatis kalau register gagal
+  @if ($errors->daftar->any())
+    tampil('daftar');
+  @endif
 </script>
 </body>
 </html>
