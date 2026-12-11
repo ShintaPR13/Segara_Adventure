@@ -89,10 +89,12 @@
               <a class="btn" href="#" aria-disabled="true">Sewa</a>
             @elseif ($item->total_stok <= 2)
               <div class="stok sedikit">Sisa {{ $item->total_stok }} unit</div>
-              <a class="btn" href="#">Sewa</a>
+              <!-- <a class="btn" href="#">Sewa</a> -->
+               <a class="btn" href="{{ route('alat.detail', $item) }}">Sewa</a>
             @else
               <div class="stok">Tersedia</div>
-              <a class="btn" href="#">Sewa</a>
+              <!-- <a class="btn" href="#">Sewa</a> -->
+               <a class="btn" href="{{ route('alat.detail', $item) }}">Sewa</a>
             @endif
           </div>
         </div>

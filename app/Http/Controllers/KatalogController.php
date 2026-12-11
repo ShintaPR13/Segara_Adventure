@@ -26,4 +26,12 @@ class KatalogController extends Controller
         return view('customer.katalog', compact('kategori', 'items'));
     }
 
+    public function show(Item $item)
+    {
+        abort_unless($item->aktif, 404);
+        $item->load('category');
+
+        return view('customer.detail', compact('item'));
+    }
+
 }

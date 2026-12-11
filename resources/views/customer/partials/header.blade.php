@@ -10,8 +10,18 @@
       <a href="{{ route('katalog') }}">Katalog</a>
       <a href="#">Paket</a>
       <a href="#">Cara Sewa</a>
+
+       <!-- Link keranjang (BARU) -->
+      <a href="{{ route('keranjang') }}">
+        Keranjang
+        @if (array_sum(session('keranjang', [])) > 0)
+          ({{ array_sum(session('keranjang', [])) }})
+        @endif
+      </a>
+
       @auth
-        <a href="#">Pesanan Saya</a>
+      <a href="{{ route('pesanan') }}">Pesanan Saya</a>
+        <!-- <a href="#">Pesanan Saya</a> -->
         <span class="halo">Halo, {{ auth()->user()->nama_lengkap }}</span>
         <form action="{{ route('logout') }}" method="POST" class="form-keluar">
           @csrf
