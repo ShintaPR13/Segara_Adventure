@@ -20,8 +20,10 @@ class AuthController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        if (Auth::attempt($data, $request->boolean('remember'))) {
+                // Login customer hanya untuk akun pelanggan. Admin masuk lewat /admin/masuk.
+        if (Auth::attempt($data + ['role' => 'pelanggan'], $request->boolean('remember'))) {
             $request->session()->regenerate();
+
             return redirect()->intended('/');
         }
 
@@ -64,12 +66,14 @@ class AuthController extends Controller
             ->withInput(['email' => $user->email]);
     }
 
-    public function logout(Request $request)
+        public function logout(Request $request)
     {
+        $wasAdmin = $request->user()?->role === 'admin';
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return $wasAdmin ? redirect()->route('admin.login') : redirect('/');
     }
 }
