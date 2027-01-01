@@ -33,6 +33,9 @@
       </div>
 
     </div>
-    <div class="foot-bottom">&copy; 2026 Segara Adventure. Hak cipta dilindungi.</div>
+    <div class="foot-bottom">
+      &copy; 2026 Segara Adventure. Hak cipta dilindungi.
+      &nbsp;·&nbsp; <a href="{{ route('admin.login') }}">Login Admin</a>
+    </div>
   </div>
 </footer>

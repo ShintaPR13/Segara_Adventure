@@ -183,6 +183,7 @@ a.btn:hover {
         <a class="btn-wa" href="https://wa.me/6285187445558">Ada kendala? Hubungi kami lewat WhatsApp</a>
 
         <p class="switch">Belum punya akun? <button type="button" data-go="daftar">Daftar sekarang</button></p>
+        <p class="switch"><a href="{{ route('admin.login') }}">Masuk sebagai admin</a></p>
       </section>
 
       <!-- REGISTRASI -->

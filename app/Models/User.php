@@ -32,4 +32,12 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token'];
 
+        public function bookings()
+    {
+        // Mengikuti nama kolom yang dipakai relasi user() di Booking
+        $kolom = (new \App\Models\Booking)->user()->getForeignKeyName();
+
+        return $this->hasMany(\App\Models\Booking::class, $kolom, $this->getKeyName());
+    }
+
 }

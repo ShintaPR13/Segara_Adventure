@@ -8,7 +8,7 @@ class Item extends Model
 {
     protected $fillable = [
         'category_id', 'nama', 'deskripsi', 'harga_per_hari',
-        'deposit', 'total_stok', 'foto', 'aktif',
+        'deposit', 'total_stok', 'stok_perawatan', 'foto', 'aktif',
     ];
 
     public function category()
